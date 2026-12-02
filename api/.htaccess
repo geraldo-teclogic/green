@@ -1,0 +1,33 @@
+# GREEN CONECTA - API
+# Habilita URLs amigaveis (rewrite) e repassa o header Authorization ao PHP.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Repassa o header Authorization (ambientes CGI/FastCGI)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Encaminha tudo que nao for arquivo/pasta real para o index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_php.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 12M
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 12M
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 12M
+</IfModule>
+
+# Protege arquivos sensiveis
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>

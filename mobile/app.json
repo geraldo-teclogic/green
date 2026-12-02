@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Green Conecta",
+    "slug": "green-conecta",
+    "version": "1.0.8",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "greenconecta",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#5d7e62",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.green.conecta",
+      "buildNumber": "1",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "fetch"
+        ]
+      }
+    },
+    "android": {
+      "package": "br.com.green.conecta",
+      "versionCode": 9,
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#5d7e62"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#004626",
+          "androidMode": "default"
+        }
+      ]
+    ],
+    "extra": {
+      "apiUrl": "https://api.teclogic.com.br/api"
+    }
+  }
+}

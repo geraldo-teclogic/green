@@ -1,0 +1,258 @@
+/* =====================================================================
+   GREEN CONECTA - Painel Administrativo
+   Layout denso / compacto
+   Paleta: #5d7e62 (verde) #b3c67f (verde claro) #f8f8d6 (creme)
+           #50595c (cinza escuro) #fa3e3e (vermelho alerta)
+   ===================================================================== */
+:root {
+  --green-primary: #5d7e62;
+  --green-light: #b3c67f;
+  --green-cream: #f8f8d6;
+  --green-dark: #50595c;
+  --green-danger: #fa3e3e;
+  --sidebar-w: 232px;
+  --sidebar-w-mini: 62px;
+}
+
+* { font-size: 13px; }
+
+body {
+  background: #f4f6f2;
+  color: var(--green-dark);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout base                                                        */
+/* ------------------------------------------------------------------ */
+.app-wrapper { display: flex; min-height: 100vh; }
+
+.app-sidebar {
+  width: var(--sidebar-w);
+  background: var(--green-primary);
+  color: #fff;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  transition: width .16s ease;
+  z-index: 1030;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, .08);
+}
+
+.app-main {
+  margin-left: var(--sidebar-w);
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: margin .16s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar                                                            */
+/* ------------------------------------------------------------------ */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sidebar-brand i { font-size: 18px; color: var(--green-light); flex: 0 0 auto; }
+
+.sidebar-nav { flex: 1 1 auto; overflow-y: auto; padding: 6px 0; }
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 16px;
+  color: rgba(255, 255, 255, .85);
+  text-decoration: none;
+  white-space: nowrap;
+  border-left: 3px solid transparent;
+}
+.sidebar-link i { font-size: 16px; width: 20px; text-align: center; flex: 0 0 auto; }
+.sidebar-link:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.sidebar-link.active {
+  background: rgba(0, 0, 0, .18);
+  color: #fff;
+  border-left-color: var(--green-light);
+  font-weight: 600;
+}
+
+.sidebar-footer { border-top: 1px solid rgba(255, 255, 255, .16); padding: 4px 0; }
+
+/* mini sidebar */
+.app-wrapper.mini .app-sidebar { width: var(--sidebar-w-mini); }
+.app-wrapper.mini .sidebar-label { display: none; }
+.app-wrapper.mini .sidebar-link { justify-content: center; padding: 10px 0; }
+.app-wrapper.mini .sidebar-brand { justify-content: center; padding: 14px 0; }
+.app-wrapper.mini .app-main { margin-left: var(--sidebar-w-mini); }
+
+/* ------------------------------------------------------------------ */
+/* Topbar                                                             */
+/* ------------------------------------------------------------------ */
+.app-topbar {
+  height: 52px;
+  background: #fff;
+  border-bottom: 1px solid #e3e6e2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+.topbar-title { font-size: 15px; font-weight: 700; margin: 0; flex: 1 1 auto; color: var(--green-dark); }
+.btn-icon {
+  border: 1px solid #e3e6e2;
+  color: var(--green-dark);
+  padding: 2px 8px;
+  background: #fff;
+}
+.btn-icon:hover { background: var(--green-cream); }
+.btn-user { border: 1px solid #e3e6e2; color: var(--green-dark); background: #fff; }
+.btn-user:hover { background: var(--green-cream); }
+
+/* ------------------------------------------------------------------ */
+/* Conteudo / rodape                                                  */
+/* ------------------------------------------------------------------ */
+.app-content { flex: 1 1 auto; background: var(--green-cream); }
+.app-footer {
+  background: #fff;
+  border-top: 1px solid #e3e6e2;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #8a9490;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards                                                              */
+/* ------------------------------------------------------------------ */
+.card {
+  border: 1px solid #e3e6e2;
+  border-radius: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+}
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid #eef0ec;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+.card-header.green {
+  background: var(--green-primary);
+  color: #fff;
+  border-color: var(--green-primary);
+  border-radius: 15px 15px 0 0;
+}
+.card-header.green a { color: #fff; }
+.card-header.dark { background: var(--green-dark); color: #fff; border-radius: 15px 15px 0 0; }
+
+.stat-card { border: none; border-radius: 15px; overflow: hidden; color: #fff; }
+.stat-card .stat-body {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--green-primary);
+}
+.stat-card.alt .stat-body { background: var(--green-dark); }
+.stat-card.light .stat-body { background: var(--green-light); color: #3c4643; }
+.stat-card.danger .stat-body { background: var(--green-danger); }
+.stat-card .stat-icon { font-size: 26px; opacity: .9; }
+.stat-card .stat-value { font-size: 22px; font-weight: 800; line-height: 1; }
+.stat-card .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; opacity: .92; }
+
+/* ------------------------------------------------------------------ */
+/* Tabelas compactas                                                  */
+/* ------------------------------------------------------------------ */
+.table { font-size: 12px; margin-bottom: 0; }
+.table > :not(caption) > * > * { padding: .4rem .5rem; vertical-align: middle; }
+.table thead th {
+  background: #eef2ea;
+  color: #3c4643;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+.table-hover tbody tr:hover { background: #fbfcf7; }
+.col-acoes { width: 1%; white-space: nowrap; text-align: center; }
+
+/* ------------------------------------------------------------------ */
+/* Badges / thumbnails / avatar                                       */
+/* ------------------------------------------------------------------ */
+.badge-status { font-weight: 600; font-size: 10.5px; padding: .3em .55em; }
+
+.thumb { width: 52px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #e3e6e2; background: #eef2ea; }
+
+.avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  object-fit: cover; background: #dfe5da; color: var(--green-primary);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex: 0 0 auto; border: 1px solid #d3dccb;
+}
+.avatar-lg { width: 64px; height: 64px; font-size: 20px; }
+
+/* ------------------------------------------------------------------ */
+/* Formularios                                                        */
+/* ------------------------------------------------------------------ */
+.form-label { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.form-control-sm, .form-select-sm { font-size: 12.5px; }
+.form-text { font-size: 11px; }
+
+/* Campos criticos destacados */
+.campo-critico, .search-box {
+  background: #fff3cd !important;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/* Select2                                                            */
+/* ------------------------------------------------------------------ */
+.select2-container--default .select2-selection--single {
+  height: 31px;
+  border: 1px solid #ced4da;
+  border-radius: .25rem;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 29px; font-size: 12.5px; }
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: 29px; }
+.select2-container--default .select2-selection--multiple { min-height: 31px; border-color: #ced4da; }
+.select2-container .select2-selection--single .select2-selection__rendered { padding-left: 8px; }
+
+/* ------------------------------------------------------------------ */
+/* Galeria de midias                                                  */
+/* ------------------------------------------------------------------ */
+.media-item { position: relative; display: inline-block; margin: 0 8px 8px 0; }
+.media-item img { width: 90px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #e3e6e2; }
+.media-item .remove-media { position: absolute; top: -8px; right: -8px; padding: 0 5px; line-height: 18px; border-radius: 50%; }
+
+.capa-preview { max-width: 100%; max-height: 160px; border-radius: 10px; border: 1px solid #e3e6e2; }
+
+/* ------------------------------------------------------------------ */
+/* Utilitarios                                                        */
+/* ------------------------------------------------------------------ */
+.cursor-pointer { cursor: pointer; }
+.text-tiny { font-size: 11px; }
+.table-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.chip {
+  display: inline-block; padding: 2px 8px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; background: #eef2ea; color: var(--green-dark);
+}
+#flashContainer .alert { border-radius: 10px; }
+
+@media (max-width: 991px) {
+  .app-sidebar { transform: translateX(-100%); }
+  .app-wrapper.show-sidebar .app-sidebar { transform: translateX(0); }
+  .app-main { margin-left: 0 !important; }
+}
